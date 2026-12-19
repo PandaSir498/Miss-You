@@ -1,31 +1,18 @@
-# Miss You
+# A letter for you
 
-Open `index.html` in a browser. The page runs offline. Keep the `audio`, `fonts` and `images` folders next to the HTML, CSS and JavaScript files.
+Open the [letter](https://pandasir498.github.io/Miss-You/) over HTTPS in a current browser. The password is shared separately. The browser unlocks the keepsake locally and asks for the password again on reload.
 
-## Explore the page
+## Updating the letter
 
-- **Time apart** shows the live timer. Tap the portrait or its handwritten hint to turn it over. Flip it again for the next note.
-- **Love letter** reveals the message the first time you visit.
-- **Memories** shows ten photos. Swipe or use the arrows, dots or keyboard arrow keys. Select a photo to open the full image. Use Escape or the close button to return.
-- **Play music** starts the song. It continues when you switch sections until you pause it.
+Keep private source files, unencrypted media, archives and passwords outside the public build. To publish a new self-contained HTML file, use Node.js 22 or newer and run the following from the project folder.
 
-The slideshow runs only while the gallery is visible. The system setting for reduced motion disables automatic playback and shows the complete letter immediately.
+```sh
+node seal.mjs ../offline.html ../password.txt
+```
 
-## Personalize it
+Commit `letter.bin` and `letter.json` together. The first contains the compressed, encrypted page and the second holds the wrapped content key and public parameters. The unlock screen uses Web Crypto and a sandboxed frame. To preview this build, serve the public files alone on localhost.
 
-### Timer
-
-The counter starts at midnight on September 4, 2026 in Nepal (UTC+05:45). It uses the device clock to recalculate the elapsed years, months, days, hours, minutes and seconds. It keeps counting across visits and has no end date.
-
-To change the date, edit the `datetime` value and visible date in the `apartSince` time element in `index.html`. The timer uses the same Nepal time zone for everyone.
-
-### Photos and text
-
-- Edit the title, letter, signature and cover caption in `index.html`. The cover portrait uses `images/image 10.png`.
-- Edit the short messages in the `notes` list in `script.js`.
-- Put replacement photos in `images/` and update the `photos` list in `script.js`. Match capitalization exactly. Each entry has a filename, a handwritten caption and a crop position for the preview. The full photo stays uncropped.
-- To change the song, replace `audio/videoplayback.m4a` or update the audio element's `src` in `index.html`.
-- Adjust the palette in the `:root` block of `style.css`.
+Only deploy the files tracked in the public branch. Previous versions of this repository contained unencrypted media, which remains in their commit history.
 
 ## Design assets
 

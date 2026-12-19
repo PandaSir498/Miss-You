@@ -1,0 +1,21 @@
+# Publish only the unlock screen, decorative assets and encrypted payload.
+/*
+!/.gitignore
+!/.nojekyll
+!/README.md
+!/index.html
+!/unlock.css
+!/unlock.js
+!/seal.mjs
+!/letter.json
+!/letter.bin
+!/fonts/
+/fonts/*
+!/fonts/*.woff2
+!/fonts/*-LICENSE.txt
+!/images/
+/images/*
+!/images/heart.svg
+!/images/grain.svg
+!/images/postmark.svg
+!/images/cosmos.png

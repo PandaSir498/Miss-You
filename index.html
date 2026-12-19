@@ -4,158 +4,38 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf6ee">
-  <title>Miss You — A little something for you</title>
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; media-src data:; connect-src 'self'; frame-src blob:; form-action 'none'; base-uri 'none'">
+  <title>A letter for you</title>
   <link rel="icon" href="images/heart.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="unlock.css">
+  <script defer src="unlock.js"></script>
 </head>
 <body>
-  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="heart" viewBox="0 0 42 38">
-      <path d="M22 35C15 27 2 16 3 8 4-1 15 2 20 15 25 3 35-2 38 6 42 16 27 31 21 35 16 31 6 20 3 14"/>
-    </symbol>
-    <symbol id="arrow" viewBox="0 0 24 24">
-      <path d="M3 12h17m-7-7 7 7-7 7"/>
-    </symbol>
-    <symbol id="close" viewBox="0 0 24 24">
-      <path d="m5 5 14 14M5 19 19 5"/>
-    </symbol>
-  </svg>
-
-  <header class="site-header">
-    <a href="#time" class="brand" aria-label="Miss You, home">
-      Miss You
-      <svg class="icon" aria-hidden="true"><use href="#heart"/></svg>
-    </a>
-    <nav aria-label="Our story">
-      <a href="#time" aria-current="page">Time apart</a>
-      <a href="#letter">Love letter</a>
-      <a href="#memories">Memories</a>
-    </nav>
-    <div class="music">
-      <audio id="bgAudio" src="audio/videoplayback.m4a" loop preload="none"></audio>
-      <button id="musicToggleBtn" class="music-button" type="button">
-        <span class="waveform" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-        <span id="musicLabel">Play music</span>
-      </button>
-      <span id="musicError" role="status"></span>
-    </div>
-  </header>
-
   <main>
-    <section id="page-time" class="page cover" aria-labelledby="coverTitle">
-      <div class="intro">
-        <p class="eyebrow">A little something for you</p>
-        <h1 id="coverTitle" tabindex="-1">Every second <br>without you feels <br>like <em>forever.<svg viewBox="0 0 235 20" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M2 16C63 1 158-3 232 9 166 4 81 6 2 18ZM59 17C96 9 159 8 198 12 148 12 106 13 59 18Z"/>
-        </svg></em></h1>
-        <p class="subtitle">No matter how far we are, every heartbeat misses you.</p>
+    <div class="envelope" aria-hidden="true">
+      <div class="flap"></div>
+      <img class="stamp" src="images/postmark.svg" alt="">
+      <div class="seal"><img src="images/heart.svg" alt=""></div>
+      <img class="flowers" src="images/cosmos.png" alt="">
+    </div>
+    <h1>Just for <em>you.</em></h1>
+    <p>Use the password I shared with you.</p>
+    <form id="unlock">
+      <div class="field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg>
+        <input id="password" type="password" aria-label="Password" placeholder="Password" required autocomplete="current-password" spellcheck="false" autocapitalize="none" aria-describedby="status">
+        <button id="reveal" type="button" aria-label="Show password">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3 21 21"/></svg>
+        </button>
       </div>
-
-      <button type="button" id="flipPhoto" class="keepsake" aria-label="Flip photo to read a note" aria-pressed="false">
-        <span class="print">
-          <span class="tape" aria-hidden="true"></span>
-          <span class="photo-card">
-            <span class="photo-side">
-              <img class="portrait" src="images/image 10.png" width="720" height="1600"
-                   alt="A portrait of you in the garden" fetchpriority="high">
-              <span class="caption">my favorite person <svg class="icon" aria-hidden="true"><use href="#heart"/></svg></span>
-            </span>
-            <span class="note-side">
-              <img src="images/postmark.svg" alt="" width="190" height="112">
-              <span id="photoNote"></span>
-              <svg class="icon" aria-hidden="true"><use href="#heart"/></svg>
-            </span>
-          </span>
-        </span>
-        <img class="flowers" src="images/cosmos.png" alt="" width="1024" height="1536">
-        <svg class="accents" viewBox="0 0 63 66" aria-hidden="true">
-          <path d="M6 25C14 31 21 39 27 49 19 40 8 32 6 25ZM37 2C42 9 45 20 45 32 41 20 37 10 37 2ZM1 57Q12 55 23 60 9 60 1 57Z"/>
-        </svg>
-        <span class="hint" aria-hidden="true">
-          <span id="flipHint">flip me</span>
-          <svg viewBox="0 0 80 60"><path d="M3 46C34 54 60 42 58 28 56 18 44 26 49 34 57 45 77 25 73 6m-9 12L73 5l6 13"/></svg>
-        </span>
+      <button id="open" type="submit">Open my letter
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
       </button>
-
-      <div class="time-details">
-        <h2 class="counter-title" id="timerHeading">
-          <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M12 6.4V12l3.7 2.2"/></svg>
-          <span>Apart since <time id="apartSince" datetime="2026-09-04">September 4, 2026</time></span>
-        </h2>
-        <div class="counter" role="timer" aria-labelledby="timerHeading">
-          <span><b id="cYears">00</b>Years</span>
-          <span><b id="cMonths">00</b>Months</span>
-          <span><b id="cDays">00</b>Days</span>
-          <span><b id="cHours">00</b>Hours</span>
-          <span><b id="cMinutes">00</b>Mins</span>
-          <span><b id="cSeconds">00</b>Secs</span>
-        </div>
-        <a class="primary" href="#letter">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.2"/><path d="m3 6 9 7 9-7"/></svg>
-          Open my letter
-          <svg class="icon forward" aria-hidden="true"><use href="#arrow"/></svg>
-        </a>
-      </div>
-    </section>
-
-    <section id="page-letter" class="page letter" aria-labelledby="letterTitle" hidden>
-      <article class="stationery">
-        <img class="postmark" src="images/postmark.svg" alt="" width="190" height="112">
-        <h2 id="letterTitle" tabindex="-1">My love,</h2>
-        <div class="message">
-          <p id="letterText">Every passing second reminds me of how much I miss you.
-Distance may separate us, but nothing can separate our hearts.
-I'll always wait for you.</p>
-          <p id="typedMessage" aria-hidden="true" hidden></p>
-        </div>
-        <p class="signature">I love you forever. <svg class="icon" aria-hidden="true"><use href="#heart"/></svg></p>
-        <img class="flowers" src="images/cosmos.png" alt="" width="1024" height="1536">
-      </article>
-      <div class="actions">
-        <a class="back" href="#time"><svg class="icon reverse" aria-hidden="true"><use href="#arrow"/></svg> Back</a>
-        <a class="primary" href="#memories">See our memories <svg class="icon forward" aria-hidden="true"><use href="#arrow"/></svg></a>
-      </div>
-    </section>
-
-    <section id="page-memories" class="page gallery" aria-labelledby="galleryTitle" hidden>
-      <h2 id="galleryTitle" tabindex="-1">Ten favorite <em>moments</em></h2>
-      <div id="gallery" class="album" role="group" aria-roledescription="carousel" aria-label="Favorite photos">
-        <div class="gallery-row">
-          <button type="button" class="circle" id="galleryPrev" aria-label="Previous photo">
-            <svg class="icon reverse" aria-hidden="true"><use href="#arrow"/></svg>
-          </button>
-          <button type="button" class="snapshot" id="preview" aria-label="View full photo">
-            <img id="galleryImage" alt="">
-            <span id="galleryCaption"></span>
-            <svg class="icon expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></svg>
-          </button>
-          <button type="button" class="circle" id="galleryNext" aria-label="Next photo">
-            <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
-          </button>
-        </div>
-        <div class="gallery-controls">
-          <div id="galleryDots" aria-label="Choose a photo" role="group"></div>
-          <button type="button" id="slideshow" aria-label="Pause slideshow">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path class="pause-icon" d="M8 5v14M16 5v14"/>
-              <path class="play-icon" d="M7 4v16l12-8z"/>
-            </svg>
-          </button>
-        </div>
-      </div>
-      <button class="primary" id="loveBtn" type="button"><svg class="icon" aria-hidden="true"><use href="#heart"/></svg>I miss you too</button>
-      <p id="loveResponse" role="status">Made with infinite love</p>
-    </section>
+      <p id="status" role="status"></p>
+      <noscript>Please enable JavaScript to open this letter.</noscript>
+    </form>
   </main>
-
-  <footer aria-hidden="true"><img src="images/heart.svg" width="16" height="16" alt=""></footer>
-
-  <dialog id="lightbox" aria-label="Full photo">
-    <button class="circle" type="button" id="lightboxClose" aria-label="Close preview" autofocus>
-      <svg class="icon" aria-hidden="true"><use href="#close"/></svg>
-    </button>
-    <img id="lightboxImg" alt="">
-  </dialog>
 </body>
 </html>
