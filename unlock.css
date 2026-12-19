@@ -100,7 +100,9 @@ main::after {
 .seal img { width: 46%; filter: drop-shadow(0 1px 1px #f29291) drop-shadow(0 -1px 1px #531522); }
 h1 { margin: 0; font: 520 clamp(55px, 11vw, 75px)/1 "Cormorant Garamond", Georgia, serif; letter-spacing: -.04em; }
 em { color: var(--wine); }
-p { margin: 14px 0 26px; color: #705e58; font-size: 15px; }
+#unlock { margin-top: 28px; }
+#passwordHint { margin: 14px auto 19px; color: #705e58; font-size: 14px; text-wrap: balance; }
+#passwordHint strong { color: var(--wine); margin-right: .25em; font-weight: 650; }
 button, input { font: inherit; color: inherit; border: 0; background: none; }
 button { cursor: pointer; }
 .field, button { display: flex; align-items: center; justify-content: center; gap: 12px; }
@@ -120,5 +122,6 @@ iframe { position: fixed; inset: 0; border: 0; width: 100%; height: 100%; backgr
   main { padding-top: 20px; }
   .envelope { width: 25vh; margin-bottom: 20px; }
   h1 { font-size: 48px; }
-  p { margin: 6px 0 14px; }
+  #unlock { margin-top: 16px; }
+  #passwordHint { margin-block: 10px 14px; }
 }

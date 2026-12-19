@@ -21,15 +21,15 @@
       <img class="flowers" src="images/cosmos.png" alt="">
     </div>
     <h1>Just for <em>you.</em></h1>
-    <p>Use the password I shared with you.</p>
     <form id="unlock">
       <div class="field">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg>
-        <input id="password" type="password" aria-label="Password" placeholder="Password" required autocomplete="current-password" spellcheck="false" autocapitalize="none" aria-describedby="status">
+        <input id="password" type="password" aria-label="Password" placeholder="Password" required autocomplete="current-password" spellcheck="false" autocapitalize="none" aria-describedby="passwordHint status">
         <button id="reveal" type="button" aria-label="Show password">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M3 3 21 21"/></svg>
         </button>
       </div>
+      <p id="passwordHint"><strong>Hint</strong> It’s the nickname everyone’s called you since birth. Yes, the one you hate.</p>
       <button id="open" type="submit">Open my letter
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
       </button>
