@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 112" fill="#9b3c42">
+  <defs>
+    <path id="arc" d="M48 58a39 39 0 1 1 78 0"/>
+    <path id="lower" d="M41 57a46 46 0 1 0 92 0"/>
+    <path id="wave" d="M137 49c21 0 24-19 50-9"/>
+  </defs>
+  <g fill="none" stroke="#9b3c42" stroke-width="1.7">
+    <circle cx="87" cy="56" r="52"/>
+    <circle cx="87" cy="56" r="33"/>
+    <use href="#wave" y="-11"/>
+    <use href="#wave"/>
+    <use href="#wave" y="11"/>
+    <use href="#wave" y="22"/>
+    <use href="#wave" y="33"/>
+  </g>
+  <circle cx="45" cy="61" r="2"/>
+  <circle cx="129" cy="61" r="2"/>
+  <g text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="11" letter-spacing="1.4">
+    <text><textPath href="#arc" startOffset="50%">SENT WITH LOVE</textPath></text>
+    <text letter-spacing="3"><textPath href="#lower" startOffset="50%">FOREVER</textPath></text>
+  </g>
+  <path d="M87 76S66 62 66 50c0-11 15-15 21-4 6-11 21-7 21 4 0 12-21 26-21 26Z"/>
+</svg>
