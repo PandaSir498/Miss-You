@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#faf6ee">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; media-src data:; connect-src 'self'; frame-src blob:; form-action 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; media-src data: blob:; connect-src 'self' https://formsubmit.co/ajax/; frame-src blob:; form-action 'none'; base-uri 'none'">
   <title>A letter for you</title>
   <link rel="icon" href="images/heart.svg" type="image/svg+xml">
   <link rel="stylesheet" href="unlock.css">
-  <script defer src="unlock.js"></script>
+  <script defer src="unlock.js?v=4"></script>
 </head>
 <body>
   <main>
@@ -18,9 +18,14 @@
       <div class="flap"></div>
       <img class="stamp" src="images/postmark.svg" alt="">
       <div class="seal"><img src="images/heart.svg" alt=""></div>
-      <img class="flowers" src="images/cosmos.png" alt="">
+      <img class="flowers" src="images/cosmos.webp" width="440" height="660" alt="">
     </div>
     <h1>Just for <em>you.</em></h1>
+    <p id="localHelp" hidden>
+      Open the website link or the offline copy from your ZIP.
+      To preview this folder, run <code>node preview.mjs</code> here and
+      <a href="http://127.0.0.1:4173/">open the local preview</a>.
+    </p>
     <form id="unlock">
       <div class="field">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg>

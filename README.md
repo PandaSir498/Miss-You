@@ -2,17 +2,28 @@
 
 Open the [letter](https://pandasir498.github.io/Miss-You/) over HTTPS in a current browser. The password is shared separately. The browser unlocks the keepsake locally and asks for the password again on reload.
 
+## Local preview
+
+With Node.js 22 or newer, run `node preview.mjs` in this folder, then open [the local preview](http://127.0.0.1:4173/). Press Ctrl+C to stop it. The preview serves only the public site assets. Opening `index.html` directly from disk prevents the browser from fetching the encrypted files.
+
 ## Updating the letter
 
-Keep private source files, unencrypted media, archives and passwords outside the public build. To publish a new self-contained HTML file, use Node.js 22 or newer and run the following from the project folder.
+Keep the editable source files, original media, archives and password outside the public build. Run these commands from the project folder, substituting the paths to your private source and password file.
 
 ```sh
-node seal.mjs ../offline.html ../password.txt
+npm ci
+node seal.mjs ../private/keepsake.html ../password.txt
 ```
 
-Commit `letter.bin` and `letter.json` together. The first contains the compressed, encrypted page and the second holds the wrapped content key and public parameters. The unlock screen uses Web Crypto and a sandboxed frame. To preview this build, serve the public files alone on localhost.
+For the editable version, keep `script.js`, `style.css`, `fonts/`, `images/` and `audio/` beside `keepsake.html`. The builder uses Sharp to prepare the images. A standalone HTML file with all assets already embedded can also be used as input.
+
+Publish `letter.bin`, `letter.json`, the generated `media/*.bin` files and `images/cosmos.webp` together. The unlock screen uses Web Crypto and a sandboxed frame. It downloads the encrypted album, music and film on demand.
 
 Only deploy the files tracked in the public branch. Previous versions of this repository contained unencrypted media, which remains in their commit history.
+
+## Browser tests
+
+Run `npm ci` once, then `npm test`. Tests use installed Edge on Windows and Chrome elsewhere. Set `BROWSER_CHANNEL` to `msedge` or `chrome` to override the default. Set `LETTER_PASSWORD_FILE` to the path of your password file to include the encrypted album and playback tests. The tests start their own loopback server.
 
 ## Design assets
 

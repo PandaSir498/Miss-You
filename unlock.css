@@ -71,6 +71,7 @@ main::after {
 .stamp { width: 38%; position: absolute; top: 6%; right: 1%; opacity: .68; transform: rotate(14deg); }
 .flowers {
   width: 51%;
+  height: auto;
   position: absolute;
   left: -22%;
   bottom: -11%;
@@ -100,6 +101,8 @@ main::after {
 .seal img { width: 46%; filter: drop-shadow(0 1px 1px #f29291) drop-shadow(0 -1px 1px #531522); }
 h1 { margin: 0; font: 520 clamp(55px, 11vw, 75px)/1 "Cormorant Garamond", Georgia, serif; letter-spacing: -.04em; }
 em { color: var(--wine); }
+#localHelp a { color: var(--wine); }
+#localHelp code { white-space: nowrap; }
 #unlock { margin-top: 28px; }
 #passwordHint { margin: 14px auto 19px; color: #705e58; font-size: 14px; text-wrap: balance; }
 #passwordHint strong { color: var(--wine); margin-right: .25em; font-weight: 650; }

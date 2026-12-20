@@ -7,8 +7,15 @@
 !/unlock.css
 !/unlock.js
 !/seal.mjs
+!/preview.mjs
+!/package.json
+!/package-lock.json
+!/site.test.mjs
 !/letter.json
 !/letter.bin
+!/media/
+/media/*
+!/media/*.bin
 !/fonts/
 /fonts/*
 !/fonts/*.woff2
@@ -18,4 +25,4 @@
 !/images/heart.svg
 !/images/grain.svg
 !/images/postmark.svg
-!/images/cosmos.png
+!/images/cosmos.webp
