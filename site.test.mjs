@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { after, before, test } from "node:test";
-import { chromium } from "playwright-core";
+import { chromium, webkit } from "playwright-core";
 import { server } from "./preview.mjs";
 
 const passwordFile = process.env.LETTER_PASSWORD_FILE;
@@ -12,7 +12,7 @@ before(async () => {
   await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
   base = "http://127.0.0.1:" + server.address().port;
   const channel = process.env.BROWSER_CHANNEL || (process.platform === "win32" ? "msedge" : "chrome");
-  browser = await chromium.launch({ channel });
+  browser = channel === "webkit" ? await webkit.launch() : await chromium.launch({ channel });
 });
 
 after(async () => {
@@ -97,6 +97,26 @@ test("a failed cover download can be retried, and reload locks the letter", prot
   await page.reload();
   assert(await page.isVisible("#unlock"));
   assert.equal(await page.locator("iframe").count(), 0);
+});
+
+test("phone taps open the letter and thumbnails without newer browser APIs", protectedTest, async t => {
+  const page = await newPage(t, {
+    viewport: { width: 375, height: 667 }, isMobile: true, hasTouch: true, reducedMotion: "reduce"
+  });
+  await page.addInitScript(() => {
+    delete window.DecompressionStream;
+    delete AbortSignal.timeout;
+    delete AbortSignal.any;
+  });
+  await page.goto(base);
+  await enterPassword(page);
+  const frame = await letterFrame(page);
+  await frame.tap(".time-details .primary");
+  await frame.waitForSelector("#letterTitle");
+  await frame.tap(".actions .primary");
+  await frame.tap("#viewAll");
+  await frame.waitForSelector("#photoGrid button img");
+  assert(await frame.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 });
 
 test("mobile album recovers from a failed photo and supports selection and wraparound", protectedTest, async t => {

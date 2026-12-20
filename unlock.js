@@ -38,10 +38,27 @@ async function getContentKey(secret, manifest) {
   );
 }
 
+// Support browsers without AbortSignal.timeout or AbortSignal.any.
+async function withTimeout(ms, parent, run) {
+  const controller = new AbortController();
+  const abort = () => controller.abort();
+  const timer = setTimeout(abort, ms);
+  if (parent?.aborted) abort();
+  else parent?.addEventListener("abort", abort);
+  try {
+    return await run(controller.signal);
+  } finally {
+    clearTimeout(timer);
+    parent?.removeEventListener("abort", abort);
+  }
+}
+
 async function loadManifest() {
-  const response = await fetch("letter.json", { cache: "no-store", signal: AbortSignal.timeout(15000) });
-  if (!response.ok) throw new Error("Letter unavailable");
-  const manifest = await response.json();
+  const manifest = await withTimeout(15000, null, async signal => {
+    const response = await fetch("letter.json", { cache: "no-store", signal });
+    if (!response.ok) throw new Error("Letter unavailable");
+    return response.json();
+  });
   // Earlier, single-file builds do not have a media list.
   manifest.mediaIVs ??= [];
   if (!Array.isArray(manifest.mediaIVs) || !manifest.contentIV || !manifest.wrappedKey) {
@@ -56,7 +73,7 @@ let session;
 if (location.protocol === "file:") {
   form.hidden = true;
   document.querySelector("#localHelp").hidden = false;
-} else if (!window.crypto?.subtle || !window.DecompressionStream || !window.AbortSignal?.timeout) {
+} else if (!window.crypto?.subtle || !window.AbortController) {
   submit.disabled = true;
   statusLine.textContent = "Please open the secure link in an up-to-date browser.";
 } else {
@@ -76,15 +93,18 @@ window.addEventListener("pagehide", () => {
 });
 
 async function decryptFile(key, path, iv, sessionSignal) {
-  const timeout = AbortSignal.timeout(90000);
-  const signal = AbortSignal.any ? AbortSignal.any([sessionSignal, timeout]) : timeout;
-  const response = await fetch(path + "?v=" + encodeURIComponent(iv), { signal });
-  if (!response.ok) throw new Error("Download failed");
-  return crypto.subtle.decrypt({ name: "AES-GCM", iv: decode(iv) }, key, await response.arrayBuffer());
+  const bytes = await withTimeout(90000, sessionSignal, async signal => {
+    const response = await fetch(path + "?v=" + encodeURIComponent(iv), { signal });
+    if (!response.ok) throw new Error("Download failed");
+    return response.arrayBuffer();
+  });
+  return crypto.subtle.decrypt({ name: "AES-GCM", iv: decode(iv) }, key, bytes);
 }
 
 async function loadLetter(key, manifest, signal) {
   const decrypted = await decryptFile(key, "letter.bin", manifest.contentIV, signal);
+  if (manifest.compression === "none") return new Blob([decrypted], { type: "text/html;charset=utf-8" });
+  // Older builds used gzip.
   const stream = new Blob([decrypted]).stream().pipeThrough(new DecompressionStream("gzip"));
   return new Blob([await new Response(stream).arrayBuffer()], { type: "text/html;charset=utf-8" });
 }
@@ -98,7 +118,7 @@ async function emailLike({ recipient, photo }, signal) {
     headers: { Accept: "application/json", "Content-Type": "application/json" },
     referrerPolicy: "origin",
     credentials: "omit",
-    signal: AbortSignal.any([signal, AbortSignal.timeout(15000)]),
+    signal,
     body: JSON.stringify({
       _subject: "Someone liked photo " + photo + " in your album",
       message: "A heart for photo " + photo + " ♥"
@@ -121,7 +141,7 @@ function openLetter(blob, key, manifest, signal) {
     if (event.source !== frame.contentWindow || event.origin !== "null" || !port) return;
     try {
       if (event.data?.like) {
-        port.postMessage(await emailLike(event.data.like, signal));
+        port.postMessage(await withTimeout(15000, signal, request => emailLike(event.data.like, request)));
         return;
       }
       if (!Number.isInteger(id) || id < 0 || id >= manifest.mediaIVs.length) {
@@ -162,6 +182,7 @@ form.addEventListener("submit", async event => {
     return;
   }
   session = new AbortController();
+  password.blur();
   const { signal } = session;
   setBusy(true);
   statusLine.textContent = "Checking your password…";

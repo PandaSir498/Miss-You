@@ -3,7 +3,6 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { randomBytes, webcrypto } from "node:crypto";
 import { createRequire } from "node:module";
 import { dirname, resolve } from "node:path";
-import { gzipSync } from "node:zlib";
 
 const [htmlPath, passwordPath] = process.argv.slice(2);
 if (!htmlPath || !passwordPath) {
@@ -87,7 +86,7 @@ if (html.includes('src="script.js"')) {
     thumbnails[file] = inline("image/webp", small);
   }
   if (!Object.keys(thumbnails).length) throw new Error("No album entries found");
-  await sealAsset("thumbnails", gzipSync(JSON.stringify(thumbnails)));
+  await sealAsset("thumbnails", Buffer.from(JSON.stringify(thumbnails)));
 
   for (const [, file] of html.matchAll(/<option value="(audio\/[^"]+\.(?:m4a|mp3))"/g)) {
     await sealAsset(file, await local(file));
@@ -106,8 +105,10 @@ if (html.includes('src="script.js"')) {
     .replace('</body>', () => '<script>window.sealedMedia = ' + JSON.stringify(media) + ';\n' + app + '\n</script></body>');
 }
 
-const ciphertext = await subtle.encrypt({ name: "AES-GCM", iv: contentIV }, contentKey, gzipSync(html));
+// Keep decrypted content readable without the browser's DecompressionStream API.
+const ciphertext = await subtle.encrypt({ name: "AES-GCM", iv: contentIV }, contentKey, Buffer.from(html));
 const manifest = {
+  compression: "none",
   iterations, salt: base64(salt), keyIV: base64(keyIV),
   wrappedKey: base64(wrappedKey), contentIV: base64(contentIV), mediaIVs
 };
